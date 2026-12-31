@@ -1,10 +1,8 @@
-# Hadith_Verifier
+# Hadith_Verifier Project Overview
 
-# Project Overview
+**Hadith Verifier** is an AI-powered research assistant designed to help users investigate Hadith narrations by searching approved Islamic sources, collecting references, and reviewing available scholarly authenticity judgments.
 
-Hadith Verifier is an AI-powered research assistant designed to help users investigate Hadith narrations by searching approved Islamic sources, collecting references, and reviewing available scholarly authenticity judgments.
-
-The project uses a multi-agent architecture built with Python, LangChain, and LangGraph. Each agent performs a specific task, while LangGraph coordinates the research workflow and manages conditional decisions.
+The project uses a multi-agent architecture built with Python, **LangChain**, and **LangGraph**. Each agent performs a specific task, while LangGraph coordinates the research workflow and manages conditional decisions.
 
 The system aims to:
 
@@ -23,14 +21,13 @@ Evaluate the completeness and traceability of the retrieved evidence.
 Generate a research report based on the verification decision.
 
 Record workflow activities through execution logs.
-
-
 # Project Structure
 
+## Project Structure
+
+```text
 Hadith_Verifier/
-│
 └── Hadith_Verifier_SDAIA_Project.ipynb
-    │
     ├── 1. Install Required Packages
     ├── 2. Load API Keys (Groq & Tavily)
     ├── 3. Initialize LLM and Search Tool
@@ -45,6 +42,7 @@ Hadith_Verifier/
     ├── 12. Build and Compile LangGraph Workflow
     ├── 13. Execute Hadith Verification
     └── 14. Test Cases
+```
 
 # Architecture Diagram
 
@@ -55,31 +53,31 @@ Hadith_Verifier/
 <img width="1920" height="1080" alt="Flowchar HadithVeryfier" src="https://github.com/user-attachments/assets/bf87a4fc-ddcb-4790-9d80-f015383425ac" />
 
 
-Workflow Steps: 
+**Workflow Steps:**
 
-User Input: The user submits the Hadith text.
+**User Input:** The user submits the Hadith text.
 
-Input Validation: Checks that the input is not empty and does not exceed 2,000 characters.
+**Input Validation:** Checks that the input is not empty and does not exceed 2,000 characters.
 
-Threat Detection: Analyzes the input for potential prompt injection, jailbreaks, and other security threats.
+**Threat Detection:** Analyzes the input for potential prompt injection, jailbreaks, and other security threats.
 
-Research Planning: The Coordinator Agent creates a research plan.
+**Research Planning:** The Coordinator Agent creates a research plan.
 
-Information Retrieval: The Hadith Search Agent searches the approved sources and collects relevant results.
+**Information Retrieval:** The Hadith Search Agent searches the approved sources and collects relevant results.
 
-Evidence Verification: The Verification & Reviewer Agent evaluates the retrieved evidence and provides findings.
+**Evidence Verification:** The Verification & Reviewer Agent evaluates the retrieved evidence and provides findings.
 
-Conditional Routing: LangGraph evaluates the review decision:
+**Conditional Routing:** LangGraph evaluates the review decision:
 
-APPROVE: Proceeds to generate the final research report.
+**APPROVE:** Proceeds to generate the final research report.
 
-RETRY: Returns to the Search Agent for one additional search attempt.
+**RETRY:** Returns to the Search Agent for one additional search attempt.
 
-UNCERTAIN: Proceeds to generate an uncertainty report.
+**UNCERTAIN:** Proceeds to generate an uncertainty report.
 
-Report Generation: The system generates the appropriate report based on the review decision.
+**Report Generation:** The system generates the appropriate report based on the review decision.
 
-Execution Logging: The system records the workflow activities.
+**Execution Logging:** The system records the workflow activities.
 
 # Agents and Their Roles
 
@@ -132,7 +130,7 @@ The search results are treated as evidence that must be reviewed. A result appea
 
 # Installation and Setup Instructions
 
-Prerequisites
+**Prerequisites:**
 - Python 3.10 or later.
 
 - Google account to access Google Colab.
@@ -142,19 +140,19 @@ Prerequisites
 - Tavily API key (Store this key securely in Google Colab Secrets).
 
 
-Step 1: Open Google Colab
+**Step 1: Open Google Colab**
 
 Open Google Colab and upload or open:
 
 Hadith_Verifier_SDAIA_Project.ipynb
 
-Step 2: Install Dependencies
+**Step 2: Install Dependencies**
 
 Run the following command in a notebook cell:
 
 pip install -q langchain langgraph langchain-groq langchain-community tavily-python pandas
 
-Step 3: Configure API Keys
+**Step 3: Configure API Keys**
 
 The project requires two API keys:
 
@@ -177,13 +175,14 @@ os.environ["TAVILY_API_KEY"] = TAVILY_API_KEY
 
 Do not hardcode API keys or upload them to GitHub.
 
-Step 4: Initialize the LLM and Search Tool
+**Step 4: Initialize the LLM and Search Tool**
 
 The notebook initializes the Groq language model and Tavily search client using the configured API keys.
 
 Make sure both services initialize successfully before running the workflow.
 
-8. How to Run the Project
+
+# How to Run the Project
 
 Open the Google Colab notebook.
 
@@ -209,8 +208,8 @@ result = verify_hadith(hadith_text)
 
 The following enhancements could improve the system:
 
-1- Expanded Source Coverage: Integrate additional Hadith databases and scholarly references.
-2- User Interface: Develop a web application to make the system accessible beyond Google Colab.
+**1- Expanded Source Coverage:** Integrate additional Hadith databases and scholarly references.
+**2- User Interface:** Develop a web application to make the system accessible beyond Google Colab.
 
 
 Developed as a project for the Advanced Agentic AI Systems Engineering Course – SDAIA Academy.
