@@ -37,20 +37,39 @@ Record workflow activities through execution logs.
 Workflow Steps: 
 
 User Input: The user submits the Hadith text.
+
 Input Validation: Checks that the input is not empty and does not exceed 2,000 characters.
+
 Threat Detection: Analyzes the input for potential prompt injection, jailbreaks, and other security threats.
+
 Research Planning: The Coordinator Agent creates a research plan.
+
 Information Retrieval: The Hadith Search Agent searches the approved sources and collects relevant results.
+
 Evidence Verification: The Verification & Reviewer Agent evaluates the retrieved evidence and provides findings.
+
 Conditional Routing: LangGraph evaluates the review decision:
+
 APPROVE: Proceeds to generate the final research report.
+
 RETRY: Returns to the Search Agent for one additional search attempt.
+
 UNCERTAIN: Proceeds to generate an uncertainty report.
+
 Report Generation: The system generates the appropriate report based on the review decision.
+
 Execution Logging: The system records the workflow activities.
 
 # Agents and Their Roles
 
 The project contains four main AI agents and a report-generation stage.
+## 5. Agents and Their Roles
 
+| Agent | Role and Responsibilities |
+|---|---|
+| **Threat Detection Agent** | Analyzes user input to detect potential security threats, including prompt injection, jailbreak attempts, and malicious instructions. |
+| **Coordinator Agent** | Creates a structured research plan that guides the Hadith investigation and identifies the required research steps. |
+| **Hadith Search Agent** | Searches approved Islamic sources using Tavily Search API and collects relevant Hadith references and information. |
+| **Verification & Reviewer Agent** | Evaluates retrieved evidence, checks references and scholarly authenticity judgments, identifies missing information, and determines the review decision (`APPROVE`, `RETRY`, or `UNCERTAIN`). |
+| **Report Generation** | Generates the appropriate output based on the review decision: a Final Research Report when approved or an Uncertainty Report when evidence is insufficient or unresolved. |
 
