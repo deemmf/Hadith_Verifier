@@ -1,32 +1,56 @@
 # Hadith_Verifier
- Hadith Verifier is an AI-powered multi-agent research assistant designed to help users research Hadith narrations by searching trusted Islamic sources, collecting references, and reviewing available scholarly authenticity judgments.
 
+# Project Overview
 
-The system uses multiple specialized AI agents coordinated through LangGraph to perform research, analyze retrieved evidence, and generate a structured report.
+Hadith Verifier is an AI-powered research assistant designed to help users investigate Hadith narrations by searching approved Islamic sources, collecting references, and reviewing available scholarly authenticity judgments.
+
+The project uses a multi-agent architecture built with Python, LangChain, and LangGraph. Each agent performs a specific task, while LangGraph coordinates the research workflow and manages conditional decisions.
 
 The system aims to:
 
-Accept a Hadith text from the user.
+Accept Hadith text from the user.
 
-Detect potentially malicious or unsafe input.
+Validate input and detect potential security threats.
 
 Create a structured research plan.
 
 Search approved Islamic sources.
 
-Identify original references and scholarly authenticity judgments.
+Collect relevant references and scholarly judgments.
 
-Review the completeness and reliability of the collected evidence.
+Evaluate the completeness and traceability of the retrieved evidence.
 
-Generate a final research report or an uncertainty report when evidence is insufficient.
+Generate a research report based on the verification decision.
+
+Record workflow activities through execution logs.
 
 
-●	Project Structure
-●	Architecture Diagram
+# Project Structure
+# Architecture Diagram
 
 
 # Workflow Diagram or Explanation
 
 <img width="1920" height="1080" alt="Flowchar HadithVeryfier" src="https://github.com/user-attachments/assets/bf87a4fc-ddcb-4790-9d80-f015383425ac" />
+
+
+Workflow Steps: 
+
+User Input: The user submits the Hadith text.
+Input Validation: Checks that the input is not empty and does not exceed 2,000 characters.
+Threat Detection: Analyzes the input for potential prompt injection, jailbreaks, and other security threats.
+Research Planning: The Coordinator Agent creates a research plan.
+Information Retrieval: The Hadith Search Agent searches the approved sources and collects relevant results.
+Evidence Verification: The Verification & Reviewer Agent evaluates the retrieved evidence and provides findings.
+Conditional Routing: LangGraph evaluates the review decision:
+APPROVE: Proceeds to generate the final research report.
+RETRY: Returns to the Search Agent for one additional search attempt.
+UNCERTAIN: Proceeds to generate an uncertainty report.
+Report Generation: The system generates the appropriate report based on the review decision.
+Execution Logging: The system records the workflow activities.
+
+# Agents and Their Roles
+
+The project contains four main AI agents and a report-generation stage.
 
 
