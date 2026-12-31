@@ -27,3 +27,6 @@ Generate a final research report or an uncertainty report when evidence is insuf
 
 # Workflow Diagram or Explanation
 
+<img width="1920" height="1080" alt="Flowchar HadithVeryfier" src="https://github.com/user-attachments/assets/bf87a4fc-ddcb-4790-9d80-f015383425ac" />
+
+
