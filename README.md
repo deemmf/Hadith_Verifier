@@ -26,8 +26,29 @@ Record workflow activities through execution logs.
 
 
 # Project Structure
+
+Hadith_Verifier/
+│
+└── Hadith_Verifier_SDAIA_Project.ipynb
+    │
+    ├── 1. Install Required Packages
+    ├── 2. Load API Keys (Groq & Tavily)
+    ├── 3. Initialize LLM and Search Tool
+    ├── 4. Logging Function
+    ├── 5. Approved Sources Configuration
+    ├── 6. Define HadithState
+    ├── 7. Threat Detection Agent
+    ├── 8. Input Validation
+    ├── 9. Coordinator Agent
+    ├── 10. Hadith Search Agent
+    ├── 11. Verification & Reviewer Agent
+    ├── 12. Build and Compile LangGraph Workflow
+    ├── 13. Execute Hadith Verification
+    └── 14. Test Cases
+
 # Architecture Diagram
 
+<img width="1462" height="1952" alt="archi_diagram" src="https://github.com/user-attachments/assets/75e4d5b4-f66f-4a22-8b16-08b29b940c65" />
 
 # Workflow Diagram or Explanation
 
