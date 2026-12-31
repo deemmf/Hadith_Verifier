@@ -4,7 +4,7 @@
 
 The project uses a multi-agent architecture built with Python, **LangChain**, and **LangGraph**. Each agent performs a specific task, while LangGraph coordinates the research workflow and manages conditional decisions.
 
-The system aims to:
+**The system aims to:**
 
 Accept Hadith text from the user.
 
@@ -50,7 +50,8 @@ Hadith_Verifier/
 
 # Workflow Diagram or Explanation
 
-<img width="1920" height="1080" alt="Flowchar HadithVeryfier" src="https://github.com/user-attachments/assets/bf87a4fc-ddcb-4790-9d80-f015383425ac" />
+<img width="1920" height="1080" alt="H_V_workflow" src="https://github.com/user-attachments/assets/220539aa-81a4-4998-96ab-faa5bcff9195" />
+
 
 
 **Workflow Steps:**
